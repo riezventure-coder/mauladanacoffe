@@ -1,0 +1,47 @@
+const menuItems = [
+  { name: "Espresso", desc: "Kopi hitam pekat", price: 15000 },
+  { name: "Americano", desc: "Espresso + air panas", price: 18000 },
+  { name: "Cappuccino", desc: "Espresso + susu + foam", price: 22000 },
+  { name: "Latte", desc: "Espresso + susu", price: 23000 },
+  { name: "Mocha", desc: "Latte + cokelat", price: 25000 },
+  { name: "Caramel Macchiato", desc: "Latte + caramel", price: 26000 }
+];
+
+const cart = [];
+
+function renderMenu() {
+  const menuEl = document.getElementById("menu");
+  menuItems.forEach((item, index) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <h3>${item.name}</h3>
+      <p>${item.desc}</p>
+      <p><b>Rp ${item.price.toLocaleString()}</b></p>
+      <button onclick="addToCart(${index})">Tambah ke Keranjang</button>
+    `;
+    menuEl.appendChild(card);
+  });
+}
+
+function addToCart(index) {
+  cart.push(menuItems[index]);
+  renderCart();
+}
+
+function renderCart() {
+  const list = document.getElementById("cart-list");
+  list.innerHTML = "";
+  let total = 0;
+
+  cart.forEach((item, i) => {
+    const li = document.createElement("li");
+    li.textContent = `${item.name} - Rp ${item.price.toLocaleString()}`;
+    list.appendChild(li);
+    total += item.price;
+  });
+
+  document.getElementById("total").textContent = total.toLocaleString();
+}
+
+window.onload = renderMenu;
